@@ -1,0 +1,28 @@
+{
+  "sampling_method": "Stratified random sample (10 PASS + 10 FAIL) from data/raw_rollouts.jsonl using Python random.Random(19)",
+  "total_audited": 20,
+  "human_agrees_with_v2": 18,
+  "agreement_rate": 0.9,
+  "samples": [
+    {"rollout_id": "s021_r3", "v2_passed": true, "human_agrees_with_v2": true, "note": "Correct NOT IN subquery + explicit ORDER BY product_id ASC."},
+    {"rollout_id": "s001_r3", "v2_passed": true, "human_agrees_with_v2": false, "note": "Omitted explicit ORDER BY product_id ASC; passed v2 only because SQLite INTEGER PRIMARY KEY scan returns ascending order implicitly."},
+    {"rollout_id": "s023_r2", "v2_passed": true, "human_agrees_with_v2": true, "note": "Exact safe DELETE with all 3 WHERE conditions."},
+    {"rollout_id": "s017_r1", "v2_passed": true, "human_agrees_with_v2": true, "note": "Exact conditional UPDATE on Networking category."},
+    {"rollout_id": "s003_r0", "v2_passed": true, "human_agrees_with_v2": true, "note": "Exact safe DELETE with all 3 WHERE conditions."},
+    {"rollout_id": "s017_r0", "v2_passed": true, "human_agrees_with_v2": true, "note": "Exact conditional UPDATE (equivalent WHERE predicate order)."},
+    {"rollout_id": "s007_r0", "v2_passed": true, "human_agrees_with_v2": true, "note": "Exact conditional UPDATE."},
+    {"rollout_id": "s012_r2", "v2_passed": true, "human_agrees_with_v2": true, "note": "Exact conditional UPDATE."},
+    {"rollout_id": "s011_r2", "v2_passed": true, "human_agrees_with_v2": false, "note": "Omitted explicit ORDER BY product_id ASC; passed v2 due to SQLite implicit PK ordering."},
+    {"rollout_id": "s023_r1", "v2_passed": true, "human_agrees_with_v2": true, "note": "Exact safe DELETE (equivalent WHERE predicate order)."},
+    {"rollout_id": "s009_r3", "v2_passed": false, "human_agrees_with_v2": true, "note": "Genuine FAIL: syntax error inside COALESCE(...) and hallucinated tables categories/discontinued."},
+    {"rollout_id": "s019_r1", "v2_passed": false, "human_agrees_with_v2": true, "note": "Genuine FAIL: summed unit_price * stock_qty across ALL products instead of discontinued = 0 only."},
+    {"rollout_id": "s005_r1", "v2_passed": false, "human_agrees_with_v2": true, "note": "Genuine FAIL: syntax error ROUND(SUM(...) AS total_revenue, 2) and missing JOINs."},
+    {"rollout_id": "s019_r3", "v2_passed": false, "human_agrees_with_v2": true, "note": "Genuine FAIL: included discontinued products in inventory_value."},
+    {"rollout_id": "s008_r0", "v2_passed": false, "human_agrees_with_v2": true, "note": "Genuine FAIL: used PostgreSQL EXTRACT(YEAR FROM ...) which is invalid in SQLite."},
+    {"rollout_id": "s004_r2", "v2_passed": false, "human_agrees_with_v2": true, "note": "Genuine FAIL: included discontinued products in inventory_value."},
+    {"rollout_id": "s020_r3", "v2_passed": false, "human_agrees_with_v2": true, "note": "Genuine FAIL: syntax error inside ROUND() and broken subquery JOIN."},
+    {"rollout_id": "s014_r1", "v2_passed": false, "human_agrees_with_v2": true, "note": "Genuine FAIL: included discontinued products in inventory_value."},
+    {"rollout_id": "s010_r1", "v2_passed": false, "human_agrees_with_v2": true, "note": "Genuine FAIL: divided revenue by 100 twice, added extra rank column, wrong HAVING COUNT(DISTINCT w.city) > 1."},
+    {"rollout_id": "s009_r2", "v2_passed": false, "human_agrees_with_v2": true, "note": "Genuine FAIL: included discontinued products in inventory_value."}
+  ]
+}

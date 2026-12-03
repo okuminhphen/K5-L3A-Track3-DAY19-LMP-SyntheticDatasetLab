@@ -1,0 +1,55 @@
+{
+  "models": [
+    "llama3.2:latest"
+  ],
+  "temperatures": [
+    0.7
+  ],
+  "num_tasks": 25,
+  "rollouts_per_task": 4,
+  "total_rollouts": 100,
+  "v1_pass": 53,
+  "v1_pass_rate": 0.53,
+  "v2_pass": 53,
+  "v2_pass_rate": 0.53,
+  "v1_false_positives_caught_by_v2": 0,
+  "v1_false_positive_examples": [],
+  "sft_kept_after_dedupe": 29,
+  "dpo_pairs": 15,
+  "rejected_total": 47,
+  "tasks_with_at_least_1_pass": 18,
+  "tasks_mixed_pass_and_fail": 9,
+  "tasks_all_pass": 9,
+  "tasks_all_fail": 7,
+  "fail_reason_counts": {
+    "RESULT_MISMATCH_SNAPSHOT_A": 28,
+    "SQL_EXECUTION_ERROR": 19
+  },
+  "by_task_type": {
+    "agg_filter": {
+      "total": 20,
+      "v1_pass": 0,
+      "v2_pass": 0
+    },
+    "subquery_compare": {
+      "total": 20,
+      "v1_pass": 8,
+      "v2_pass": 8
+    },
+    "conditional_update": {
+      "total": 20,
+      "v1_pass": 20,
+      "v2_pass": 20
+    },
+    "safe_delete": {
+      "total": 20,
+      "v1_pass": 19,
+      "v2_pass": 19
+    },
+    "stock_reconcile": {
+      "total": 20,
+      "v1_pass": 6,
+      "v2_pass": 6
+    }
+  }
+}
